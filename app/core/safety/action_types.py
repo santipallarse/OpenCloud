@@ -19,6 +19,7 @@ MODULES = [
     "app.core.gaming.power",
     "app.core.windows.services",
     "app.core.windows.visual",
+    "app.core.tweaks.mouse",
 ]
 
 _loaded = False

@@ -24,8 +24,9 @@ log = logging.getLogger(__name__)
 ROOTS = {
     "HKCU": winreg.HKEY_CURRENT_USER,
     "HKLM": winreg.HKEY_LOCAL_MACHINE,
+    "HKU": winreg.HKEY_USERS,   # p. ej. S-1-5-20 (servicio de red): ajustes de Optimización de distribución
 }
-ROOT_LONG = {"HKCU": "HKEY_CURRENT_USER", "HKLM": "HKEY_LOCAL_MACHINE"}
+ROOT_LONG = {"HKCU": "HKEY_CURRENT_USER", "HKLM": "HKEY_LOCAL_MACHINE", "HKU": "HKEY_USERS"}
 
 TYPES = {
     "REG_SZ": winreg.REG_SZ,
@@ -175,7 +176,7 @@ class RegistryValueAction(Action):
         self.benefit = benefit
         self.risk = risk
         self.requires_reboot = requires_reboot
-        self.requires_admin = root == "HKLM"
+        self.requires_admin = root != "HKCU"
         if category:
             self.category = category
 
@@ -252,7 +253,7 @@ class RegistryDeleteValueAction(Action):
         self.title = title or f"Quitar {name}"
         self.description = description or f"Elimina {root}\\{key}\\{name}"
         self.benefit, self.risk = benefit, risk
-        self.requires_admin = root == "HKLM"
+        self.requires_admin = root != "HKCU"
         if category:
             self.category = category
 

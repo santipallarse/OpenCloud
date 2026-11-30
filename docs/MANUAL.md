@@ -100,6 +100,24 @@ servicios, antivirus ni antitrampas de juegos.
 > Si no aparecen FPS: el juego debe estar **en primer plano**. Muchos juegos se pausan al cambiar a
 > otra ventana, y entonces no hay fotogramas que medir. Juega con el programa en segundo plano.
 
+### Tweaks
+Aplica de una vez una serie de ajustes de Windows para FPS, respuesta y red. Cada fila dice si ya
+está **aplicado**, **pendiente** o **no disponible** en tu equipo, y qué puede aportar.
+
+- **FPS y respuesta**: Modo juego, sin grabación en segundo plano, optimizaciones para juegos en
+  ventana (Windows 11), programación de GPU por hardware, prioridad multimedia para juegos, sin
+  transparencias, sin aceleración del ratón y, opcionalmente, plan de alto rendimiento permanente.
+- **Red y latencia**: sin limitación de red con audio de fondo, TCP sin retardo (Nagle) en la
+  conexión activa y no compartir actualizaciones con otros equipos.
+
+Marca los que quieras y pulsa **Aplicar tweaks seleccionados**: verás la lista exacta de cambios y
+podrás crear un punto de restauración. Los marcados «administrador» necesitan **Reiniciar como
+admin**; los marcados «reiniciar» hacen efecto tras reiniciar Windows. **Deshacer los tweaks**
+restaura los valores anteriores de todos los aplicados desde esta página.
+
+> Ningún tweak garantiza más FPS: depende del juego y del equipo. Para saberlo, graba una partida
+> en Modo Gaming antes y otra después y compáralas.
+
 ### Limpieza
 - **Unidades**: tipo de disco y estado.
 - **Archivos temporales y cachés**: vista previa con tamaños antes de borrar. Solo carpetas que Windows

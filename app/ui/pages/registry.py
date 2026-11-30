@@ -73,6 +73,12 @@ def _gaming(ctx: AppContext) -> QWidget:
     return GamingPage(ctx)
 
 
+def _tweaks(ctx: AppContext) -> QWidget:
+    from app.ui.pages.tweaks import TweaksPage
+
+    return TweaksPage(ctx)
+
+
 def _cleanup(ctx: AppContext) -> QWidget:
     from app.ui.pages.cleanup import CleanupPage
 
@@ -116,6 +122,8 @@ PAGES: list[PageSpec] = [
              "Detección y clasificación de lo que se ejecuta en segundo plano.", 5, factory=_processes),
     PageSpec("gaming", "Modo Gaming", "gaming", "OPTIMIZACIÓN", "Modo Gaming",
              "Perfiles por juego, incluido Fortnite.", 6, factory=_gaming),
+    PageSpec("tweaks", "Tweaks", "tweaks", "OPTIMIZACIÓN", "Tweaks",
+             "Ajustes de FPS y red aplicados de una vez.", 12, factory=_tweaks),
     PageSpec("cleanup", "Limpieza", "cleanup", "OPTIMIZACIÓN", "Limpieza y almacenamiento",
              "Archivos temporales y análisis del disco.", 7, factory=_cleanup),
     PageSpec("windows", "Windows", "windows", "OPTIMIZACIÓN", "Configuración de Windows",

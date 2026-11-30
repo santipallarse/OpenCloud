@@ -164,6 +164,22 @@ Manual de uso para el usuario final: [docs/MANUAL.md](docs/MANUAL.md).
 - **Nunca** se toca el proceso del juego (los antitrampas podrían detectarlo) ni se desactivan
   protecciones de Windows.
 
+## Tweaks
+
+Página que aplica de una vez los ajustes elegidos ([app/core/tweaks](app/core/tweaks/__init__.py)).
+Solo ajustes documentados de Windows, cada uno con su estado real y reversible desde el Historial o
+con **Deshacer los tweaks**. Ninguno desactiva protecciones.
+
+- **FPS y respuesta**: Modo juego; sin grabación en segundo plano (Game DVR); optimizaciones para
+  juegos en ventana (Windows 11, conserva el resto de `DirectXUserGlobalSettings`); programación de
+  GPU por hardware; prioridad multimedia para juegos (MMCSS: `SystemResponsiveness` y tarea
+  «Games»); sin transparencias; sin aceleración del ratón; plan de alto rendimiento permanente
+  (desmarcado por defecto: el Modo Gaming ya lo activa solo durante la partida).
+- **Red y latencia**: `NetworkThrottlingIndex` desactivado; TCP sin retardo (`TcpAckFrequency` y
+  `TCPNoDelay`) solo en las conexiones con IP; Optimización de distribución sin P2P.
+- Cada tweak dice con honestidad cuándo se nota (p. ej. Nagle solo afecta a juegos TCP; Fortnite
+  usa UDP). Sin permisos de administrador se aplican solo los que no los necesitan.
+
 ## Limpieza y almacenamiento
 
 - **Qué se limpia** ([targets.py](app/core/cleanup/targets.py)): temporales del usuario y de Windows
@@ -343,3 +359,4 @@ tests/                     Pruebas con pytest
 | 9 | Servicios, energía y configuración | ✅ |
 | 10 | Análisis inteligente + medición | ✅ |
 | 11 | Ejecutable, instalador y manual | ✅ (instalador sin firmar: bloqueado por el Control inteligente de aplicaciones) |
+| 12 | Tweaks de FPS y red (v1.1.0) | ✅ |
