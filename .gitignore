@@ -6,3 +6,5 @@ instalador/
 dist/
 *.spec.bak
 .venv/
+selftest/
+selftest.json

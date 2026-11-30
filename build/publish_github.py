@@ -15,7 +15,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "instalador", "dist", ".venv", "licencias_tmp", ".git"}
+EXCLUDE_DIRS = {"__pycache__", ".pytest_cache", "instalador", "dist", ".venv", "licencias_tmp", ".git",
+                "selftest", ".claude"}   # selftest: capturas de la autoprueba (muestran datos del equipo)
+EXCLUDE_FILES = {"selftest.json"}
 EXCLUDE_SUFFIX = {".pyc", ".pyo", ".tmp", ".log"}
 
 
@@ -23,7 +25,8 @@ def files() -> list[Path]:
     out = []
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT)
-        if p.is_dir() or any(part in EXCLUDE_DIRS for part in rel.parts) or p.suffix.lower() in EXCLUDE_SUFFIX:
+        if (p.is_dir() or any(part in EXCLUDE_DIRS for part in rel.parts) or p.suffix.lower() in EXCLUDE_SUFFIX
+                or p.name in EXCLUDE_FILES):
             continue
         out.append(p)
     return out
@@ -47,10 +50,12 @@ def gh_api(gh: str, path: str, method: str = "GET", body: dict | None = None) ->
     return json.loads(res.stdout) if res.stdout.strip() else {}
 
 
-def main(gh: str, repo: str, message: str) -> None:
+def main(gh: str, repo: str, message: str, replace_head: bool = False) -> None:
+    """replace_head=True sustituye el último commit (para retirar algo subido por error)."""
     info = gh_api(gh, f"repos/{repo}")
     branch = info["default_branch"]
     head = gh_api(gh, f"repos/{repo}/git/ref/heads/{branch}")["object"]["sha"]
+    parents = [p["sha"] for p in gh_api(gh, f"repos/{repo}/git/commits/{head}")["parents"]] if replace_head else [head]
     tree = []
     all_files = files()
     for i, f in enumerate(all_files, 1):
@@ -61,10 +66,10 @@ def main(gh: str, repo: str, message: str) -> None:
         print(f"[{i}/{len(all_files)}] {rel}", flush=True)
     new_tree = gh_api(gh, f"repos/{repo}/git/trees", "POST", {"tree": tree})  # sin base_tree: sustituye todo
     commit = gh_api(gh, f"repos/{repo}/git/commits", "POST",
-                    {"message": message, "tree": new_tree["sha"], "parents": [head]})
-    gh_api(gh, f"repos/{repo}/git/refs/heads/{branch}", "PATCH", {"sha": commit["sha"]})
+                    {"message": message, "tree": new_tree["sha"], "parents": parents})
+    gh_api(gh, f"repos/{repo}/git/refs/heads/{branch}", "PATCH", {"sha": commit["sha"], "force": replace_head})
     print(f"Commit {commit['sha'][:10]} en {repo}@{branch} con {len(tree)} archivos")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    main(sys.argv[1], sys.argv[2], sys.argv[3], "--replace-head" in sys.argv[4:])
