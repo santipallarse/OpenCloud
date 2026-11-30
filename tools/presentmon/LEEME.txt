@@ -1,0 +1,11 @@
+PresentMon 2.6.0 (consola) - herramienta oficial de Intel para medir FPS.
+
+Origen:   https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.0
+Archivo:  PresentMon-2.6.0-x64.exe
+SHA-256:  B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF
+Firma:    Intel Corporation (Sectigo Public Code Signing CA R36), verificada al descargar.
+Licencia: MIT (ver LICENSE.txt).
+
+Optimizador PC solo lo ejecuta si su huella SHA-256 coincide con la de arriba o si
+lleva una firma digital válida de Intel Corporation. Si borras esta carpeta, la
+aplicación sigue funcionando, solo que sin medir FPS.

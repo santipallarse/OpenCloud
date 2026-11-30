@@ -1,0 +1,66 @@
+OPTIMIZADOR PC {version} — versión portable para Windows 10/11 (64 bits)
+=======================================================================
+
+Revisa tu PC, te dice qué se puede mejorar con datos medidos y aplica solo los
+cambios que tú confirmes. Todos los cambios se pueden deshacer.
+No necesita instalar nada ni conectarse a internet.
+
+
+CÓMO ABRIRLO
+------------
+1. Descomprime el ZIP completo: botón derecho sobre el archivo › «Extraer todo…».
+   (No lo abras desde dentro del ZIP: no funcionará.)
+2. Entra en la carpeta «Optimizador PC» y abre «OptimizadorPC.exe».
+3. Si quieres, crea un acceso directo: botón derecho sobre OptimizadorPC.exe ›
+   «Mostrar más opciones» › «Enviar a» › «Escritorio (crear acceso directo)».
+
+
+SI WINDOWS MUESTRA UN AVISO
+---------------------------
+• «Windows protegió su PC» (ventana azul): el programa no tiene firma digital de
+  pago. Pulsa «Más información» y después «Ejecutar de todas formas».
+
+• «Una directiva de Control de aplicaciones bloqueó este archivo»: tu Windows 11
+  tiene activado el «Control inteligente de aplicaciones», que no deja abrir
+  programas sin firma. En ese equipo no se puede usar esta versión.
+  NO desactives esa protección para abrirlo: después no se puede volver a activar
+  sin reinstalar Windows.
+
+• Si tu antivirus lo marca: los programas hechos en Python y empaquetados a veces
+  dan «falsos positivos». Puedes comprobar que el archivo es el original con su
+  huella SHA-256 (ver abajo) o revisar el código fuente en GitHub.
+
+
+PRIMEROS PASOS
+--------------
+1. Abre «Análisis» y pulsa «Analizar ahora».
+2. Aplica las recomendaciones que quieras: cada una te enseña antes qué cambia.
+3. Algunas necesitan permisos de administrador: pulsa «Reiniciar como admin» en el
+   menú de la izquierda.
+4. ¿Te arrepientes de algo? Página «Historial» › «Deshacer».
+
+El manual completo está en «Manual de uso.md» (se abre con el Bloc de notas).
+
+
+PARA QUITARLO
+-------------
+1. Si aplicaste cambios y quieres dejar el PC como estaba: Historial › «Restaurar todo».
+2. Borra la carpeta «Optimizador PC».
+3. (Opcional) Borra sus datos: escribe %LOCALAPPDATA%\OptimizadorPC en la barra del
+   Explorador y elimina esa carpeta.
+
+
+COMPROBAR QUE EL ARCHIVO ES EL ORIGINAL
+---------------------------------------
+Huella SHA-256 de OptimizadorPC.exe:
+{sha256}
+Para comprobarla: abre PowerShell en la carpeta y escribe
+   Get-FileHash OptimizadorPC.exe
+
+
+LICENCIAS
+---------
+Optimizador PC: licencia MIT (LICENCIA.txt).
+Incluye componentes de terceros (Qt/PySide6 bajo LGPL v3, PresentMon de Intel,
+NumPy, psutil…): ver AVISOS_DE_TERCEROS.txt y la carpeta LICENCIAS.
+Código fuente: {repo}

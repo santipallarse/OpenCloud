@@ -1,0 +1,7 @@
+PySide6-Essentials>=6.7
+pyqtgraph>=0.13.7
+psutil>=6.0
+pywin32>=306
+WMI>=1.5.1
+nvidia-ml-py>=12.535
+pytest>=8.0
